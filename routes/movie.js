@@ -30,6 +30,7 @@ router.post('/add', async (req, res) => {
       year: Number(req.body.year),
       genres: req.body.genres.split(',').map(g => g.trim()),
       rating: Number(req.body.rating),
+      ageRating: req.body.ageRating,
     });
 
     await movieToAdd.save();
@@ -41,6 +42,15 @@ router.post('/add', async (req, res) => {
   }
 });
 
+// Details route
+router.get('/details/:id', async (req, res) => {
+  try {
+    const movieToDisplay = await Movie.findById(req.params.id);
+    res.render('details', { movie: movieToDisplay });
+  } catch (error) {
+    console.error('Error fetching movie:', error);
+  }
+});
 
 // Update routes
 router.get('/update/:id', async (req, res) => {
@@ -49,7 +59,6 @@ router.get('/update/:id', async (req, res) => {
     res.render('update_movie', { movie: movieToUpdate });
   } catch (error) {
     console.error('Error fetching movie:', error);
-    res.status(500).send('Error fetching movie data');
   }
 });
 
@@ -64,6 +73,7 @@ router.post('/update/:id', async (req, res) => {
         year: Number(req.body.year),
         genres: req.body.genres.split(',').map(g => g.trim()),
         rating: Number(req.body.rating),
+        ageRating: req.body.ageRating,
       },
       { new: true }
     )

@@ -16,11 +16,10 @@
           <table>
             <thead>
               <tr>
-                <th>Name</th>
-                <th>Description</th>
-                <th>Year</th>
+                <th>Name</th>             
                 <th>Genres</th>
-                <th>Rating</th>
+                <th>Rating</th>                
+                <th></th>
                 <th></th>
                 <th></th>
               </tr>
@@ -32,15 +31,14 @@
                     <%= movie.name %>
                   </td>
                   <td>
-                    <%= movie.description %>
-                  </td>
-                  <td>
-                    <%= movie.year %>
-                  </td>
-                  <td>
                     <%= movie.genres.join(', ') %></td>
                   <td>
                     <%= movie.rating %>
+                  </td>
+                  <td>
+                    <form action="/movies/details/<%= movie.id %>" method="get">
+                      <button type="submit" class="details-btn">Details</button>
+                    </form>
                   </td>
                   <td>
                     <form action="/movies/update/<%= movie.id %>" method="get">

@@ -31,6 +31,23 @@
                     <input type="number" id="rating" name="rating" value="<%= movie.rating %>" required>
                 </div>
 
+                <div>
+                    <label for="ageRating">Age Rating:</label>
+                    <select id="ageRating" name="ageRating" required>
+                        <option value="" disabled selected>Select age rating</option>
+                        <option value="G - General audiences">G - General audiences</option>
+                        <option value="PG - Parental guidance suggested">PG - Parental guidance suggested</option>
+                        <option value="PG-13 - Parents strongly cautioned">PG-13 - Parents strongly cautioned</option>
+                        <option value="R - Restricted (under 17 requires adult)">R - Restricted (under 17 requires adult)</option>
+                        <option value="NC-17 - No one 17 and under admitted">NC-17 - No one 17 and under admitted</option>
+                    </select>
+                </div>
+
+                <script>
+                    const selectedRating = "<%= movie.ageRating %>";
+                    document.getElementById("ageRating").value = selectedRating;
+                </script>
+
                 <button type="submit" class="submit-btn">Update Movie</button>
 
             </form>

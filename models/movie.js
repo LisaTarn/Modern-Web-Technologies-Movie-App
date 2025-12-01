@@ -16,6 +16,9 @@ const movieSchema = new mongoose.Schema({
     },
     rating : {
         type : Number,
+    },
+    ageRating : {
+         type : String,
     }  
 })
 

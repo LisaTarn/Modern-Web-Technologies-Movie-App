@@ -1,0 +1,28 @@
+<%- include('partials/header', { title: 'Movie Details' }) %>
+
+    <div class="content-conteiner">
+
+        <h2>Movie Details</h2>
+
+        <div class="movie-details-list">
+            <ul>
+                <li><strong>Name:</strong>
+                    <%= movie.name %>
+                </li>
+                <li><strong>Description:</strong>
+                    <%= movie.description %>
+                </li>
+                <li><strong>Year:</strong>
+                    <%= movie.year %>
+                </li>
+                <li><strong>Genres:</strong>
+                    <%= movie.genres.join(', ') %></li>
+                    <li><strong>Rating:</strong> <%= movie.rating %></li>
+                    <li><strong>Age Rating:</strong> <%= movie.ageRating %></li>
+                </ul>
+                <p><a href="/">Back to Movies</a></p>
+            </div>
+            
+        </div>
+
+<%- include('partials/footer') %>
