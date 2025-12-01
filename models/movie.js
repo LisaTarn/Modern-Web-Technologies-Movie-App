@@ -1,12 +1,6 @@
 const mongoose = require('mongoose')
 
 const movieSchema = new mongoose.Schema({
-    movieID : {
-        type : String,
-        required : true,
-        unique: true, //Ensured that movieID is unique throughout the collection (Primary key)
-        index: true
-    },
     name : {
         type : String,
         required : true,
@@ -14,16 +8,15 @@ const movieSchema = new mongoose.Schema({
     description : {
         type : String,
     },
-    Year : {
+    year : {
         type : Number,
     },
-    genre : {
-        type : [String]
+    genres : {
+        type: [String],
     },
     rating : {
         type : Number,
-    }
-    
+    }  
 })
 
 //create a Mongoose model instance to represent your entity and attach it to collection

@@ -1,29 +1,63 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title><%= title %></title>
-  <link rel="stylesheet" href="../public/style.css">
-</head>
-<body>
-  
-  <%- include('partials/header') %>
+<%- include('partials/header', { title: 'Movies App' }) %>
 
-  <main>
-    <section>
-      <h2>Welcome to the Movie App</h2>
-      <p>Discover and manage your favorite movies.</p>
-    </section>
+  <div class="content-conteiner">
 
-    <section>
-      <h3>Quick Links</h3>
-      <ul>
-        <li><a href="/movies">Browse Movies</a></li>
-      </ul>
-    </section>
-  </main>
+    <h2>Welcome to the Movie App</h2>
+    <p>Discover and manage your favorite movies.</p>
 
-  
+    <form action="/movies/add %>" method="get">
+      <button type="submit" class="update-btn">Add Movie</button>
+    </form>
+
+    <div class="table-container">
+      <% if (movieList.length===0) { %>
+        <p class="no-movies">No movies available. Please add a new movie.</p>
+        <% } else { %>
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Year</th>
+                <th>Genres</th>
+                <th>Rating</th>
+                <th></th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% movieList.forEach(movie=> { %>
+                <tr>
+                  <td>
+                    <%= movie.name %>
+                  </td>
+                  <td>
+                    <%= movie.description %>
+                  </td>
+                  <td>
+                    <%= movie.year %>
+                  </td>
+                  <td>
+                    <%= movie.genres.join(', ') %></td>
+                  <td>
+                    <%= movie.rating %>
+                  </td>
+                  <td>
+                    <form action="/movies/update/<%= movie.id %>" method="get">
+                      <button type="submit" class="update-btn">Update</button>
+                    </form>
+                  </td>
+                  <td>
+                  <form action="/movies/delete/<%= movie.id %>" method="post"
+                    onsubmit="return confirm(' Do you really want to delete movie <%=movie.name %>?')">
+                      <button type="submit" class="delete-btn">Delete</button>
+                      </form>
+                  </td>
+                </tr>
+                <% }) %>
+            </tbody>
+          </table>
+          <% } %>
+    </div>
+  </div>
   <%- include('partials/footer') %>
-</body>
-</html>

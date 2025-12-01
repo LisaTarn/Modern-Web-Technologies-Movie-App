@@ -11,8 +11,7 @@ const movieRoutes = require('./routes/movie')
 const PORT = process.env.PORT || 8000
 
 //connection string for MongoDB cluster
-const CONNECTION_STRING = `mongodb+srv://dbUser:Turtle12@cluster0.1uh9s2u.mongodb.net/?appName=Cluster0`
-
+const CONNECTION_STRING = `mongodb+srv://dbUser:Turtle12@cluster0.1uh9s2u.mongodb.net/Group_project`
 
 //configure the server to use EJS template engine
 app.set("view engine", "ejs")
@@ -21,11 +20,21 @@ app.set("view engine", "ejs")
 app.set("views", path.join(__dirname, "views"))
 
 //set the static resource folder (public) using static middleware
-app.use(express.static(path.join(__dirname, "public")))
+// app.use(express.static(path.join(__dirname, "public")))
+
+app.use(express.static('public'));
 
 // Middleware to parse JSON and URL-encoded data
 app.use(express.json()); // For parsing JSON
 app.use(express.urlencoded({ extended: true })); // For parsing URL-encoded data from forms
+
+// Routes
+app.use('/movies', movieRoutes);
+
+// Home route
+app.get('/', (req, res) => {
+    res.redirect('/movies');
+});
 
 //helper function to connect to MongoDB asychronously
 const connectDB = async() => {
@@ -42,15 +51,6 @@ const connectDB = async() => {
         
     }
 }
-
-// Routes
-app.use('/movies', movieRoutes);
-
-// Home route
-app.get('/', (req, res) => {
-    res.render('index', {title: 'Movie App'});
-}
-)
 
 const onServerStart = () => {
     console.log(`The server started running at http://localhost:${PORT}`);

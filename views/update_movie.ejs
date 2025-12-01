@@ -1,0 +1,40 @@
+<%- include('partials/header', { title: 'Update Movie' }) %>
+
+    <div class="content-conteiner">
+        <h2>Update Movie</h2>
+        <div class="form-container">
+            <form action="/movies/update/<%= movie.id%>" method="post">
+
+                <div>
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" value="<%= movie.name %>" required>
+                </div>
+
+                <div>
+                    <label for="description">Description:</label>
+                    <textarea id="description" name="description" required><%= movie.description %></textarea>
+                </div>
+
+                <div>
+                    <label for="year">Year:</label>
+                    <input type="number" id="year" name="year" value="<%= movie.year %>" required>
+                </div>
+
+                <div>
+                    <label for="genres">Genres:</label>
+                    <input type="text" id="genres" name="genres" value="<%= movie.genres.join(', ') %>" required>
+
+                </div>
+
+                <div>
+                    <label for="rating">Rating:</label>
+                    <input type="number" id="rating" name="rating" value="<%= movie.rating %>" required>
+                </div>
+
+                <button type="submit" class="submit-btn">Update Movie</button>
+
+            </form>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>
