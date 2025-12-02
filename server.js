@@ -1,63 +1,74 @@
-const express = require("express")
-const app = express()
-const path = require("path")
+const express = require("express");
+const session = require("express-session");
+const app = express();
+const path = require("path");
 
-//import the dependency for mongoose library
-const mongoose = require('mongoose')
+// import mongoose library
+const mongoose = require("mongoose");
 
-// router to store routes in movies
-const movieRoutes = require('./routes/movie')
+// Routers
+const movieRoutes = require("./routes/movie");
+const authRoutes = require("./routes/auth"); 
 
-const PORT = process.env.PORT || 8000
+const PORT = process.env.PORT || 8000;
 
-//connection string for MongoDB cluster
-const CONNECTION_STRING = `mongodb+srv://dbUser:Turtle12@cluster0.1uh9s2u.mongodb.net/Group_project`
+// MongoDB connection string
+const CONNECTION_STRING = `mongodb+srv://dbUser:Turtle12@cluster0.1uh9s2u.mongodb.net/Group_project`;
 
-//configure the server to use EJS template engine
-app.set("view engine", "ejs")
+// configure the server to use EJS template engine
+app.set("view engine", "ejs");
 
-//set the views directory for template engine views
-app.set("views", path.join(__dirname, "views"))
+// set the views directory for template engine views
+app.set("views", path.join(__dirname, "views"));
 
-//set the static resource folder (public) using static middleware
-// app.use(express.static(path.join(__dirname, "public")))
+// static public folder
+app.use(express.static("public"));
 
-app.use(express.static('public'));
+// Middleware to parse JSON + URL encoded data
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
-// Middleware to parse JSON and URL-encoded data
-app.use(express.json()); // For parsing JSON
-app.use(express.urlencoded({ extended: true })); // For parsing URL-encoded data from forms
+// session for login 
+app.use(
+    session({
+        secret: "simpleSecret123",
+        resave: false,
+        saveUninitialized: false,
+    })
+);
 
-// Routes
-app.use('/movies', movieRoutes);
+// auth routes 
+app.use("/", authRoutes);
+
+// Movie routes AFTER auth
+app.use("/movies", movieRoutes);
 
 // Home route
-app.get('/', (req, res) => {
-    res.redirect('/movies');
+app.get("/", (req, res) => {
+    res.redirect("/movies");
 });
 
-//helper function to connect to MongoDB asychronously
-const connectDB = async() => {
-    try{
+// Connect to DB
+const connectDB = async () => {
+    try {
         console.log(`Attempting to connect to DB`);
 
-        //use mongoose.connect() function to establish connection to MongoDB cluster
-        mongoose.connect(CONNECTION_STRING)
-        .then(() => console.log(`Database connection established successfully.`))
-        .catch( (err) => 
-            console.log(`Can't established database connection : ${JSON.stringify(err)}`))
-    }catch(error){
-        console.log(`Unable to connect to DB : ${error.message}`);
-        
+        mongoose
+            .connect(CONNECTION_STRING)
+            .then(() => console.log(`Database connection established successfully.`))
+            .catch((err) =>
+                console.log(`Can't establish database connection: ${JSON.stringify(err)}`)
+            );
+    } catch (error) {
+        console.log(`Unable to connect to DB: ${error.message}`);
     }
-}
+};
 
 const onServerStart = () => {
     console.log(`The server started running at http://localhost:${PORT}`);
-    console.log(`Press Ctrl+c to stop`);
+    console.log(`Press Ctrl+C to stop`);
 
-    //connect to database
-    connectDB()
-}
-app.listen(PORT, onServerStart)
- 
+    connectDB();
+};
+
+app.listen(PORT, onServerStart);

@@ -19,7 +19,8 @@ const movieSchema = new mongoose.Schema({
     },
     ageRating : {
          type : String,
-    }  
+    },
+    createdBy:{ type: String, required: true }
 })
 
 //create a Mongoose model instance to represent your entity and attach it to collection

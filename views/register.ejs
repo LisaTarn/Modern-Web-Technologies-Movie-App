@@ -1,0 +1,27 @@
+<h2>Register</h2>
+
+<% if (errors.length > 0) { %>
+<ul style="color:red;">
+    <% errors.forEach(e => { %>
+        <li><%= e %></li>
+    <% }) %>
+</ul>
+<% } %>
+
+<form action="/register" method="POST">
+    <label>Name</label>
+    <input type="text" name="name" value="<%= formData.name || '' %>" required>
+
+    <label>Email</label>
+    <input type="email" name="email" value="<%= formData.email || '' %>" required>
+
+    <label>Password</label>
+    <input type="password" name="password" required>
+
+    <label>Confirm Password</label>
+    <input type="password" name="confirmPassword" required>
+
+    <button type="submit">Register</button>
+</form>
+
+<p><a href="/login">Already registered? Login</a></p>
