@@ -19,11 +19,57 @@ router.get('/', async (req, res) => {
 
 // Add routes
 router.get('/add', (req, res) => {
-  res.render('add_movie');
+  res.render('add_movie', {  movie: null, errors: "" });
 });
 
 router.post('/add', async (req, res) => {
   try {
+
+    const { name, description, year, genres, rating, ageRating } = req.body;
+
+    // Validation
+    let errors = [];
+
+    if (!name || !name.trim()) {
+      errors.push('Name is required.');
+    }
+
+    if (!description || !description.trim()) {
+      errors.push('Description is required.');
+    }
+
+    const yearNum = Number(year);
+    if (!year || isNaN(yearNum) || yearNum < 1800 || yearNum > new Date().getFullYear()) {
+      errors.push('Enter a valid year.');
+    }
+
+    const genresArray = genres.trim() ? genres.split(',').map(g => g.trim()).filter(g => g) : [];
+    if (genresArray.length === 0) {
+      errors.push('At least one genre is required.');
+    }
+
+    const ratingNum = Number(rating);
+    if (isNaN(ratingNum) || ratingNum < 0 || ratingNum > 10) {
+      errors.push('Rating must be a number between 0 and 10.');
+    }
+
+    const validAgeRatings = [
+      "G - General audiences",
+      "PG - Parental guidance suggested",
+      "PG-13 - Parents strongly cautioned",
+      "R - Restricted (under 17 requires adult)",
+      "NC-17 - No one 17 and under admitted"
+    ];
+
+    if (!validAgeRatings.includes(ageRating)) {
+      errors.push('Select a valid age rating.');
+    }
+
+    // If there are validation errors, re-render the form with errors and previous input
+    if (errors.length > 0) {
+      return res.render('add_movie', {  movie: req.body, errors: errors, });
+    }
+
     const movieToAdd = new Movie({
       name: req.body.name,
       description: req.body.description,
