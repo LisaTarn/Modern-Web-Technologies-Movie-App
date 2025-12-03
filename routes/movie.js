@@ -57,7 +57,7 @@ router.get('/update/:id', ensureLoggedIn, async (req, res) => {
 
         req.movie = movie;
         ensureOwner(req, res, () => {
-            res.render('update_movie', { movie });
+            res.render('update_movie', { movie, errors: [] });
         });
 
     } catch (error) {
@@ -88,6 +88,8 @@ router.post('/update/:id', ensureLoggedIn, async (req, res) => {
 
     } catch (err) {
         console.log("Update error:", err);
+        res.render('update_movie', { movie: req.body, errors: [{ msg: "Update failed" }] });
+
     }
 });
 
