@@ -1,31 +1,67 @@
 <%- include('partials/header', { title: 'Movie Details' }) %>
 
-    <div class="content-conteiner">
+<div class="content-container">
+  <header class="page-header">
+    <div>
+      <h2 class="page-title">Movie Details</h2>
+      <p class="page-subtitle">Review the information stored for this movie.</p>
 
-        <h2>Movie Details</h2>
+      <% if (!isAuthenticated) { %>
+      <p class="readonly-note">Log in to edit movie details.</p>
+      <% } %>
+    </div>
+  </header>
 
-        <div class="movie-details-list">
-            <ul>
-                <li><strong>Name:</strong>
-                    <%= movie.name %>
-                </li>
-                <li><strong>Description:</strong>
-                    <%= movie.description %>
-                </li>
-                <li><strong>Year:</strong>
-                    <%= movie.year %>
-                </li>
-                <li><strong>Genres:</strong>
-                    <%= movie.genres.join(', ') %></li>
-                    <li><strong>Rating:</strong> <%= movie.rating %></li>
-                    <li><strong>Age Rating:</strong> <%= movie.ageRating %></li>
-                </ul>
-                <!-- PART C - Edit Movie Button -->
-                  <p><a href="/movies/update/<%= movie.id %>" class="edit-btn">Edit Movie</a></p>
+  <section class="card card--elevated">
+    <form class="md-form details-form">
+      <div class="md-field md-field--readonly">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" value="<%= movie.name %>" readonly />
+      </div>
 
-                <p><a href="/">Back to Movies</a></p>
-            </div>
-            
-        </div>
+      <div class="md-field md-field--readonly">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" readonly><%= movie.description %></textarea>
+      </div>
+
+      <div class="md-field md-field--readonly">
+        <label for="year">Year</label>
+        <input type="number" id="year" name="year" value="<%= movie.year %>" readonly />
+      </div>
+
+      <div class="md-field md-field--readonly">
+        <label for="genres">Genres</label>
+        <input
+          type="text"
+          id="genres"
+          name="genres"
+          value="<%= Array.isArray(movie.genres) ? movie.genres.join(', ') : movie.genres %>"
+          readonly
+        />
+      </div>
+
+      <div class="md-field md-field--readonly">
+        <label for="rating">Rating</label>
+        <input type="number" id="rating" name="rating" value="<%= movie.rating %>" readonly />
+      </div>
+
+      <div class="md-field md-field--readonly">
+        <label for="ageRating">Age Rating</label>
+        <input
+          type="text"
+          id="ageRating"
+          name="ageRating"
+          value="<%= movie.ageRating %>"
+          readonly
+        />
+      </div>
+
+      <div class="form-actions">
+        <a href="/" class="md-button md-button--secondary">Back to Movies</a>
+        <a href="/movies/update/<%= movie.id %>" class="md-button md-button--primary">Edit Movie</a>
+      </div>
+    </form>
+  </section>
+</div>
 
 <%- include('partials/footer') %>

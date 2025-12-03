@@ -8,7 +8,7 @@ const mongoose = require("mongoose");
 
 // Routers
 const movieRoutes = require("./routes/movie");
-const authRoutes = require("./routes/auth"); 
+const authRoutes = require("./routes/auth");
 
 const PORT = process.env.PORT || 8000;
 
@@ -28,16 +28,23 @@ app.use(express.static("public"));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// session for login 
+// session for login
 app.use(
-    session({
-        secret: "simpleSecret123",
-        resave: false,
-        saveUninitialized: false,
-    })
+  session({
+    secret: "simpleSecret123",
+    resave: false,
+    saveUninitialized: false,
+  })
 );
 
-// auth routes 
+// Make login status available in all EJS views
+app.use((req, res, next) => {
+  res.locals.isAuthenticated = !!req.session.user;
+  res.locals.currentUser = req.session.user || null; // for username
+  next();
+});
+
+// auth routes
 app.use("/", authRoutes);
 
 // Movie routes AFTER auth
@@ -45,30 +52,28 @@ app.use("/movies", movieRoutes);
 
 // Home route
 app.get("/", (req, res) => {
-    res.redirect("/movies");
+  res.redirect("/movies");
 });
 
 // Connect to DB
 const connectDB = async () => {
-    try {
-        console.log(`Attempting to connect to DB`);
+  try {
+    console.log(`Attempting to connect to DB`);
 
-        mongoose
-            .connect(CONNECTION_STRING)
-            .then(() => console.log(`Database connection established successfully.`))
-            .catch((err) =>
-                console.log(`Can't establish database connection: ${JSON.stringify(err)}`)
-            );
-    } catch (error) {
-        console.log(`Unable to connect to DB: ${error.message}`);
-    }
+    mongoose
+      .connect(CONNECTION_STRING)
+      .then(() => console.log(`Database connection established successfully.`))
+      .catch((err) => console.log(`Can't establish database connection: ${JSON.stringify(err)}`));
+  } catch (error) {
+    console.log(`Unable to connect to DB: ${error.message}`);
+  }
 };
 
 const onServerStart = () => {
-    console.log(`The server started running at http://localhost:${PORT}`);
-    console.log(`Press Ctrl+C to stop`);
+  console.log(`The server started running at http://localhost:${PORT}`);
+  console.log(`Press Ctrl+C to stop`);
 
-    connectDB();
+  connectDB();
 };
 
 app.listen(PORT, onServerStart);

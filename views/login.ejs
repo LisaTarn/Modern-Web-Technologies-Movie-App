@@ -1,21 +1,42 @@
-<h2>Login</h2>
+<%- include('partials/header', { title: 'Login' }) %>
 
-<% if (errors.length > 0) { %>
-<ul>
-    <% errors.forEach(e => { %>
-        <li><%= e %></li>
-    <% }) %>
-</ul>
-<% } %>
+<div class="content-container">
+  <header class="page-header">
+    <h2 class="page-title">Login</h2>
+    <p class="page-subtitle">Sign in to manage your movies.</p>
+  </header>
 
-<form action="/login" method="POST">
-    <label>Email</label>
-    <input type="email" name="email" required>
+  <% if (errors && errors.length > 0) { %>
+  <div class="md-alert md-alert--error">
+    <ul>
+      <% errors.forEach(e => { %>
+      <li><%= e %></li>
+      <% }) %>
+    </ul>
+  </div>
+  <% } %>
 
-    <label>Password</label>
-    <input type="password" name="password" required>
+  <section class="card card--elevated auth-card">
+    <form action="/login" method="post" class="md-form">
+      <div class="md-field">
+        <label for="email">Email</label>
+        <input id="email" type="email" name="email" required />
+      </div>
 
-    <button type="submit">Login</button>
-</form>
+      <div class="md-field">
+        <label for="password">Password</label>
+        <input id="password" type="password" name="password" required />
+      </div>
 
-<p><a href="/register">Create an account</a></p>
+      <div class="form-actions">
+        <button type="submit" class="md-button md-button--primary submit-btn">Login</button>
+      </div>
+    </form>
+  </section>
+
+  <p class="auth-switch">
+    <a href="/register">Create an account</a>
+  </p>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,27 +1,64 @@
-<h2>Register</h2>
+<%- include('partials/header', { title: 'Register' }) %>
 
-<% if (errors.length > 0) { %>
-<ul style="color:red;">
-    <% errors.forEach(e => { %>
-        <li><%= e %></li>
-    <% }) %>
-</ul>
-<% } %>
+<div class="content-container">
+  <header class="page-header">
+    <h2 class="page-title">Register</h2>
+    <p class="page-subtitle">Create an account to start adding movies.</p>
+  </header>
 
-<form action="/register" method="POST">
-    <label>Name</label>
-    <input type="text" name="name" value="<%= formData.name || '' %>" required>
+  <% if (errors && errors.length > 0) { %>
+  <div class="md-alert md-alert--error">
+    <ul>
+      <% errors.forEach(e => { %>
+      <li><%= e %></li>
+      <% }) %>
+    </ul>
+  </div>
+  <% } %>
 
-    <label>Email</label>
-    <input type="email" name="email" value="<%= formData.email || '' %>" required>
+  <section class="card card--elevated auth-card">
+    <form action="/register" method="post" class="md-form">
+      <div class="md-field">
+        <label for="name">Name</label>
+        <input
+          id="name"
+          type="text"
+          name="name"
+          value="<%= formData && formData.name ? formData.name : '' %>"
+          required
+        />
+      </div>
 
-    <label>Password</label>
-    <input type="password" name="password" required>
+      <div class="md-field">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          name="email"
+          value="<%= formData && formData.email ? formData.email : '' %>"
+          required
+        />
+      </div>
 
-    <label>Confirm Password</label>
-    <input type="password" name="confirmPassword" required>
+      <div class="md-field">
+        <label for="password">Password</label>
+        <input id="password" type="password" name="password" required />
+      </div>
 
-    <button type="submit">Register</button>
-</form>
+      <div class="md-field">
+        <label for="confirmPassword">Confirm Password</label>
+        <input id="confirmPassword" type="password" name="confirmPassword" required />
+      </div>
 
-<p><a href="/login">Already registered? Login</a></p>
+      <div class="form-actions">
+        <button type="submit" class="md-button md-button--primary submit-btn">Register</button>
+      </div>
+    </form>
+  </section>
+
+  <p class="auth-switch">
+    <a href="/login">Already registered? Login</a>
+  </p>
+</div>
+
+<%- include('partials/footer') %>
