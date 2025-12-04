@@ -13,7 +13,7 @@ const authRoutes = require("./routes/auth");
 const PORT = process.env.PORT || 8000;
 
 // MongoDB connection string
-const CONNECTION_STRING = `mongodb+srv://dbUser:Turtle12@cluster0.1uh9s2u.mongodb.net/Group_project`;
+const CONNECTION_STRING = process.env.MONGO_URI;
 
 // configure the server to use EJS template engine
 app.set("view engine", "ejs");
